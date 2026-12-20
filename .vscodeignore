@@ -4,4 +4,10 @@ test/**
 .dev-hot-reload
 .git/**
 .gitignore
+.gitattributes
+.editorconfig
+.github/**
 images/card*.png
+CONTRIBUTING.md
+CODE_OF_CONDUCT.md
+SECURITY.md
