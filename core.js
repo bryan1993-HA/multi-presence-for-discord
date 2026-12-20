@@ -274,8 +274,24 @@ function projects(all) {
     const shown = displayName(p.name);
     if (shown !== null) out.push({ ...p, name: shown === PRIVATE ? txt.private : shown, real: p.name });
   }
-  // Stable order (by opening time) so pages do not reshuffle while rotating.
-  return out.sort((a, b) => (a.openedAt - b.openedAt) || a.real.localeCompare(b.real));
+  // Stable order (by opening time) so pages do not reshuffle while rotating...
+  out.sort((a, b) => (a.openedAt - b.openedAt) || a.real.localeCompare(b.real));
+  // ...except the active project (the window focused last) comes first, when there is a clear one.
+  // It is chosen among all projects, hidden ones included: working in a hidden project marks nothing.
+  const focus = (p) => Number(p.lastFocus) || 0;
+  let top = null;
+  let tie = false;
+  for (const p of byName.values()) {
+    if (focus(p) <= 0) continue;
+    if (!top || focus(p) > focus(top)) { top = p; tie = false; } else if (focus(p) === focus(top)) tie = true;
+  }
+  const i = top && !tie ? out.findIndex((p) => p.real === top.name) : -1;
+  if (i >= 0) {
+    const [active] = out.splice(i, 1);
+    active.active = true;
+    out.unshift(active);
+  }
+  return out;
 }
 
 // Up to 2 link buttons (Discord limits: label <= 32 characters, URL <= 512, http or https only).
@@ -304,7 +320,10 @@ function buildActivity(all, pageIndex) {
   const txt = cardText();
   const list = projects(all);
   if (!list.length) return null;
-  const items = list.map((p) => `${p.name} · ${duration(now - p.openedAt)}`);
+  // Marker before the active project, only when there is more than one project to tell apart.
+  const markerSetting = cfg().get('activeMarker', '✏️');
+  const marker = typeof markerSetting === 'string' ? [...markerSetting.trim()].slice(0, 8).join('') : '';
+  const items = list.map((p) => `${p.active && marker && list.length > 1 ? `${marker} ` : ''}${p.name} · ${duration(now - p.openedAt)}`);
 
   const pages = Math.ceil(items.length / PER_PAGE);
   const k = ((pageIndex % pages) + pages) % pages;

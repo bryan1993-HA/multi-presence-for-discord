@@ -37,7 +37,8 @@ const DIR = path.join(tmp, process.getuid ? `discord-multi-presence-${process.ge
 
 function entry(name, minutesAgo) {
   const now = Date.now();
-  return { id: name, name, openedAt: now - minutesAgo * 60000, lastFocus: now, beat: now };
+  // lastFocus 0 = never focused: no active project unless a test sets one.
+  return { id: name, name, openedAt: now - minutesAgo * 60000, lastFocus: 0, beat: now };
 }
 
 module.exports = { core, fake, DIR, entry, cleanup: () => fs.rmSync(tmp, { recursive: true, force: true }) };

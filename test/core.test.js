@@ -131,6 +131,29 @@ test('pause: no activity sent while paused, normal card after resume', () => {
   delete fake.settings.paused;
 });
 
+test('active project: last focused comes first with a marker; none when tied or alone', () => {
+  const now = Date.now();
+  const all = [entry('A', 50), entry('B', 40), entry('C', 30)];
+  all[2].lastFocus = now; all[0].lastFocus = now - 5000;
+  let a = core.buildActivity(all, 0);
+  assert.strictEqual(a.details, '✏️ C · 30 min');
+  assert.strictEqual(a.state, 'A · 50 min | +1 projet');
+  assert.strictEqual(core.buildActivity(all, 1).details, 'B · 40 min');
+  fake.settings.activeMarker = '';
+  assert.strictEqual(core.buildActivity(all, 0).details, 'C · 30 min', 'marker turned off, still first');
+  delete fake.settings.activeMarker;
+  all[0].lastFocus = now;   // tie: keep the opening order
+  assert.strictEqual(core.buildActivity(all, 0).details, 'A · 50 min');
+  all[0].lastFocus = now - 5000;
+  fake.settings.hidden = ['C'];   // working in a hidden project: no other project gets the marker
+  a = core.buildActivity(all, 0);
+  assert.strictEqual(a.details, 'A · 50 min');
+  assert.doesNotMatch(JSON.stringify(a), /✏️|C ·/);
+  delete fake.settings.hidden;
+  const alone = [entry('Solo', 10)]; alone[0].lastFocus = now;
+  assert.strictEqual(core.buildActivity(alone, 0).details, 'Solo · 10 min', 'no marker for a single project');
+});
+
 test('reload: same project resumes its duration, another project does not', () => {
   fake.wsName = 'web-app';
   const w1 = { id: 'w1', openedAt: Date.now() - 80 * 60000, lastFocus: Date.now(), beat: 0 };

@@ -16,6 +16,7 @@ been open. Other Discord extensions show only the window you are looking at; thi
   counting.
 - **Privacy built in.** Hide a project, show it as `Private project`, or give it another name (`Client A`).
 - **English or French card,** separate from VS Code's language: your Discord friends read it, not you.
+- **Active project first.** The window you used last comes first, marked with ✏️.
 - **Pause in one click** from the status bar, for a meeting or a stream.
 - **Up to 2 buttons** on the card, linking to your site, your GitHub, or anything else.
 - **No account, no server.** The extension talks only to the Discord app on your computer.
@@ -58,6 +59,7 @@ Palette (`Ctrl+Shift+P`). How the current project can appear:
 | `discordMultiPresence.stripRemoteSuffix` | `true` | Remove ` [SSH: host]` from remote project names. |
 | `discordMultiPresence.largeImage` | `logo` | Large image: a public HTTPS URL, or `logo`. Empty for none. |
 | `discordMultiPresence.smallImage` | `logo` | Small image, shown only when different from the large one. |
+| `discordMultiPresence.activeMarker` | `✏️` | Shown before the active project. Empty for none. |
 | `discordMultiPresence.buttons` | `[]` | Up to 2 link buttons: `[{ "label": "My site", "url": "https://example.com" }]`. |
 | `discordMultiPresence.clientId` | built in | Your own Discord application ID, to change the card title. |
 

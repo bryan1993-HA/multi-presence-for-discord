@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The active project (the window used last) comes first on the card, marked with ✏️ (`activeMarker`).
 - Up to 2 link buttons on the card (`discordMultiPresence.buttons`).
 - Status bar button with a menu: pause or resume the card (all windows, kept after a restart), privacy of the
   current project, reconnect, settings. It also shows whether Discord is reachable.

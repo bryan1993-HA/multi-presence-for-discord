@@ -15,5 +15,6 @@
   "cfg.buttons": "Up to 2 link buttons on the card, e.g. `[{ \"label\": \"My site\", \"url\": \"https://example.com\" }]`. Label: 32 characters max; URL: `http` or `https`. Your Discord friends can click them (Discord does not let you click your own).",
   "cmd.menu": "Multi Presence for Discord: Menu",
   "cmd.togglePause": "Multi Presence for Discord: Pause / Resume the Card",
-  "cfg.paused": "Hide the card from Discord (all windows). Stays paused after a restart. Toggle it with the Discord button in the status bar."
+  "cfg.paused": "Hide the card from Discord (all windows). Stays paused after a restart. Toggle it with the Discord button in the status bar.",
+  "cfg.activeMarker": "Shown before the active project (the window you used last), which comes first on the card. Empty = no marker."
 }
