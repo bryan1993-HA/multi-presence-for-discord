@@ -51,6 +51,14 @@
   "contributes": {
     "commands": [
       {
+        "command": "discordMultiPresence.menu",
+        "title": "%cmd.menu%"
+      },
+      {
+        "command": "discordMultiPresence.togglePause",
+        "title": "%cmd.togglePause%"
+      },
+      {
         "command": "discordMultiPresence.reconnect",
         "title": "%cmd.reconnect%"
       },
@@ -62,6 +70,12 @@
     "configuration": {
       "title": "Multi Presence for Discord",
       "properties": {
+        "discordMultiPresence.paused": {
+          "type": "boolean",
+          "default": false,
+          "scope": "application",
+          "description": "%cfg.paused%"
+        },
         "discordMultiPresence.clientId": {
           "type": "string",
           "default": "1584256717703610441",

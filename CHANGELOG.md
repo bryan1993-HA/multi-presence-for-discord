@@ -3,6 +3,8 @@
 ## Unreleased
 
 - Up to 2 link buttons on the card (`discordMultiPresence.buttons`).
+- Status bar button with a menu: pause or resume the card (all windows, kept after a restart), privacy of the
+  current project, reconnect, settings. It also shows whether Discord is reachable.
 
 ## 1.2.0
 

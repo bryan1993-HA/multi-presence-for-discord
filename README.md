@@ -16,6 +16,7 @@ been open. Other Discord extensions show only the window you are looking at; thi
   counting.
 - **Privacy built in.** Hide a project, show it as `Private project`, or give it another name (`Client A`).
 - **English or French card,** separate from VS Code's language: your Discord friends read it, not you.
+- **Pause in one click** from the status bar, for a meeting or a stream.
 - **Up to 2 buttons** on the card, linking to your site, your GitHub, or anything else.
 - **No account, no server.** The extension talks only to the Discord app on your computer.
 
@@ -26,8 +27,14 @@ been open. Other Discord extensions show only the window you are looking at; thi
 
 ## Usage
 
-Install the extension: the card appears by itself. To choose how the current project appears, run
-**Multi Presence for Discord: Privacy of This Project** from the Command Palette (`Ctrl+Shift+P`):
+Install the extension: the card appears by itself. Click **Discord** in the status bar (bottom right) for the menu:
+
+- **Pause the card**: hides it from Discord, in every window, until you resume it (even after a restart).
+- **Privacy of this project**: choose how the current project appears (below).
+- **Reconnect to Discord**, and **Settings**.
+
+The button also shows the state: visible, paused, or Discord not reachable. The same actions are in the Command
+Palette (`Ctrl+Shift+P`). How the current project can appear:
 
 | Choice | On the card |
 | --- | --- |
@@ -42,6 +49,7 @@ Install the extension: the card appears by itself. To choose how the current pro
 
 | Setting | Default | Description |
 | --- | --- | --- |
+| `discordMultiPresence.paused` | `false` | Hide the card (the status bar button toggles it). |
 | `discordMultiPresence.hidden` | `[]` | Projects never shown. Case is ignored, `*` is allowed (`client-*`). |
 | `discordMultiPresence.privateProjects` | `[]` | Projects shown as `Private project`. Same format. |
 | `discordMultiPresence.aliases` | `{}` | Another name for a project: `{ "client-crm": "Client A" }`. |

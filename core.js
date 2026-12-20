@@ -45,7 +45,9 @@ class DiscordIpc {
   }
 
   connect(i = 0) {
-    if (this.socket || i > 9) return;
+    if (this.socket) return;
+    if (i === 0) this.unreachable = false;
+    if (i > 9) { this.unreachable = true; return; }   // no Discord pipe answered
     const sock = net.createConnection(this.pipePath(i));
     sock.once('connect', () => {
       this.socket = sock;
@@ -340,9 +342,74 @@ function stopRpc() {
   lastPayload = '';
 }
 
+// ---------- pause + status bar ----------
+// The pause is a user setting: shared by every window at once, and kept after a restart.
+function isPaused() { return cfg().get('paused', false) === true; }
+
+// What the leader sends: nothing while paused.
+function currentActivity(all, pageIndex) {
+  return isPaused() ? null : buildActivity(all, pageIndex);
+}
+
+// The leader shares the Discord connection state so every window's button can show it.
+const STATUS_FILE = 'leader.status';
+let statusItem = null;
+
+function writeStatus() {
+  if (!dirOk(true)) return;
+  // "connected" is false only once every Discord pipe failed: not while the connection is starting.
+  const status = { connected: !(rpc && rpc.unreachable), projects: projects(entries).length, at: Date.now() };
+  try { fs.writeFileSync(path.join(DIR, STATUS_FILE), JSON.stringify(status)); } catch { /* next tick */ }
+}
+
+function readStatus() {
+  try {
+    if (!dirOk(false)) return null;
+    const s = JSON.parse(fs.readFileSync(path.join(DIR, STATUS_FILE), 'utf8'));
+    const fresh = s && typeof s.connected === 'boolean' && Number.isFinite(s.at) && Date.now() - s.at < STALE_MS;
+    return fresh ? { connected: s.connected, projects: Number.isInteger(s.projects) ? s.projects : 0 } : null;
+  } catch { return null; }
+}
+
+function updateStatusBar() {
+  if (!statusItem) return;
+  const st = readStatus();
+  if (isPaused()) {
+    statusItem.text = '$(debug-pause) Discord';
+    statusItem.tooltip = t('Discord card paused: click to resume or for more options.');
+  } else if (st && !st.connected) {
+    statusItem.text = '$(warning) Discord';
+    statusItem.tooltip = t('Discord is not running or cannot be reached.');
+  } else {
+    statusItem.text = '$(broadcast) Discord';
+    statusItem.tooltip = st ? t('Discord card visible: {0} project(s).', st.projects) : t('Multi Presence for Discord');
+  }
+}
+
+async function setPaused(paused) {
+  await cfg().update('paused', paused, vscode.ConfigurationTarget.Global);
+}
+
+// Command: the menu opened by the status bar button.
+async function openMenu() {
+  const paused = isPaused();
+  const items = [
+    paused
+      ? { label: `$(play) ${t('Resume the card')}`, run: () => setPaused(false) }
+      : { label: `$(debug-pause) ${t('Pause the card')}`, description: t('hides it from Discord'), run: () => setPaused(true) },
+    { label: `$(lock) ${t('Privacy of this project…')}`, run: choosePrivacy },
+    { label: `$(refresh) ${t('Reconnect to Discord')}`, run: reconnect },
+    { label: `$(gear) ${t('Settings')}`, run: () => vscode.commands.executeCommand('workbench.action.openSettings', 'discordMultiPresence') },
+  ];
+  const pick = await vscode.window.showQuickPick(items, { placeHolder: 'Multi Presence for Discord' });
+  if (pick) await pick.run();
+}
+
+function reconnect() { stopRpc(); tick(); }
+
 function push() {
   if (!leader || !rpc) return;
-  const activity = buildActivity(entries, page);
+  const activity = currentActivity(entries, page);
   const payload = JSON.stringify(activity);
   if (payload !== lastPayload || !rpc.ready) {
     rpc.setActivity(activity);
@@ -356,13 +423,15 @@ function rotate() {
   const pages = Math.max(1, Math.ceil(projects(entries).length / PER_PAGE));
   page = (page + 1) % pages;
   push();
+  writeStatus();
+  updateStatusBar();
 }
 
 function tick() {
   writeSelf();
   entries = readAll();
   leader = isLeader(entries);
-  if (!leader) { stopRpc(); return; }
+  if (!leader) { stopRpc(); updateStatusBar(); return; }
   warnConflicts().catch(() => { /* a message box that failed is not worth breaking the card */ });
 
   const clientId = String(cfg().get('clientId', '')).trim();
@@ -374,6 +443,8 @@ function tick() {
   }
   if (!rpc.socket) { lastPayload = ''; rpc.connect(); }
   push();
+  writeStatus();
+  updateStatusBar();
 }
 
 function startRotation() {
@@ -492,6 +563,14 @@ function activate(context, state) {
   globalState = context.globalState || null;
   self.lastFocus = self.lastFocus || Date.now();
   if (!self.resumed) { self.resumed = true; resumeDuration(); }
+  if (vscode.window.createStatusBarItem) {
+    statusItem = vscode.window.createStatusBarItem('discordMultiPresence.status', vscode.StatusBarAlignment.Right, 100);
+    statusItem.name = 'Multi Presence for Discord';
+    statusItem.command = 'discordMultiPresence.menu';
+    updateStatusBar();
+    statusItem.show();
+    context.subscriptions.push(statusItem);
+  }
   tick();
   tickTimer = setInterval(tick, TICK_MS);
   startRotation();
@@ -500,9 +579,12 @@ function activate(context, state) {
     vscode.window.onDidChangeWindowState((s) => { if (s.focused) { self.lastFocus = Date.now(); writeSelf(); } }),
     vscode.workspace.onDidChangeWorkspaceFolders(() => writeSelf()),
     vscode.workspace.onDidChangeConfiguration((e) => {
-      if (e.affectsConfiguration('discordMultiPresence')) { stopRpc(); startRotation(); tick(); }
+      // A new client id is handled by tick(); other settings only change the card: resend it.
+      if (e.affectsConfiguration('discordMultiPresence')) { lastPayload = ''; startRotation(); tick(); updateStatusBar(); }
     }),
-    vscode.commands.registerCommand('discordMultiPresence.reconnect', () => { stopRpc(); tick(); }),
+    vscode.commands.registerCommand('discordMultiPresence.menu', openMenu),
+    vscode.commands.registerCommand('discordMultiPresence.togglePause', () => setPaused(!isPaused())),
+    vscode.commands.registerCommand('discordMultiPresence.reconnect', reconnect),
     vscode.commands.registerCommand('discordMultiPresence.privacy', choosePrivacy)
   );
 }
@@ -521,6 +603,7 @@ function deactivate(keepFile) {
     } catch { /* none */ }
   }
   stopRpc();
+  statusItem = null;   // disposed with the subscriptions
 }
 
-module.exports = { activate, deactivate, buildActivity, findConflicts };
+module.exports = { activate, deactivate, buildActivity, currentActivity, findConflicts };

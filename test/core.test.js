@@ -121,6 +121,16 @@ test('buttons: none by default, max 2, invalid ones skipped', () => {
   delete fake.settings.buttons;
 });
 
+test('pause: no activity sent while paused, normal card after resume', () => {
+  const all = [entry('A', 5)];
+  assert.strictEqual(core.currentActivity(all, 0).details, 'A · 5 min');
+  fake.settings.paused = true;
+  assert.strictEqual(core.currentActivity(all, 0), null);
+  fake.settings.paused = false;
+  assert.strictEqual(core.currentActivity(all, 0).details, 'A · 5 min');
+  delete fake.settings.paused;
+});
+
 test('reload: same project resumes its duration, another project does not', () => {
   fake.wsName = 'web-app';
   const w1 = { id: 'w1', openedAt: Date.now() - 80 * 60000, lastFocus: Date.now(), beat: 0 };

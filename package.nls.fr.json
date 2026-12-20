@@ -12,5 +12,8 @@
   "cfg.aliases": "Nom affiché à la place du vrai nom, ex. { \"client-crm\": \"Client A\" }. Passe avant « privateProjects ».",
   "cfg.cardLanguage": "Langue du texte de la carte, lue par tes amis Discord. « auto » = langue de VS Code.",
   "cfg.cardLanguage.auto": "Comme VS Code",
-  "cfg.buttons": "Jusqu'à 2 boutons de lien sur la carte, ex. `[{ \"label\": \"Mon site\", \"url\": \"https://example.com\" }]`. Libellé : 32 caractères max ; URL : `http` ou `https`. Tes amis Discord peuvent cliquer dessus (Discord ne te laisse pas cliquer sur les tiens)."
+  "cfg.buttons": "Jusqu'à 2 boutons de lien sur la carte, ex. `[{ \"label\": \"Mon site\", \"url\": \"https://example.com\" }]`. Libellé : 32 caractères max ; URL : `http` ou `https`. Tes amis Discord peuvent cliquer dessus (Discord ne te laisse pas cliquer sur les tiens).",
+  "cmd.menu": "Multi Presence for Discord : menu",
+  "cmd.togglePause": "Multi Presence for Discord : pause / reprendre la carte",
+  "cfg.paused": "Masque la carte sur Discord (toutes les fenêtres). Reste en pause après un redémarrage. Bascule avec le bouton Discord de la barre d’état."
 }

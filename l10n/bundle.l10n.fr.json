@@ -12,5 +12,15 @@
   "Multi Presence for Discord: invalid new version, previous one kept ({0})": "Multi Presence for Discord : nouvelle version invalide, ancienne conservée ({0})",
   "Turn it off": "Désactiver",
   "Don't show again": "Ne plus afficher",
-  "Another Discord extension is active: {0}. Discord shows only one activity, so it will replace this card.": "Une autre extension Discord est active : {0}. Discord n’affiche qu’une activité, elle remplacera donc cette carte."
+  "Another Discord extension is active: {0}. Discord shows only one activity, so it will replace this card.": "Une autre extension Discord est active : {0}. Discord n’affiche qu’une activité, elle remplacera donc cette carte.",
+  "Discord card paused: click to resume or for more options.": "Carte Discord en pause : clique pour la reprendre ou pour d’autres options.",
+  "Discord is not running or cannot be reached.": "Discord n’est pas ouvert ou n’est pas joignable.",
+  "Discord card visible: {0} project(s).": "Carte Discord visible : {0} projet(s).",
+  "Multi Presence for Discord": "Multi Presence for Discord",
+  "Resume the card": "Reprendre la carte",
+  "Pause the card": "Mettre la carte en pause",
+  "hides it from Discord": "la masque sur Discord",
+  "Privacy of this project…": "Confidentialité de ce projet…",
+  "Reconnect to Discord": "Reconnecter à Discord",
+  "Settings": "Réglages"
 }
