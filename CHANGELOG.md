@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.1
+
+- Maintenance release: no change to how the extension works.
+- Published from the verified `stackrio` namespace on Open VSX, through the automated release workflow.
+
 ## 1.3.0
 
 - The active project (the window used last) comes first on the card, marked with ✏️ (`activeMarker`).
