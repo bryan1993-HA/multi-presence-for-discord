@@ -32,7 +32,7 @@ jobs:
         with:
           node-version: 22
       - run: npx --yes @vscode/vsce package -o multi-presence-for-discord.vsix
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: vsix
           path: multi-presence-for-discord.vsix
