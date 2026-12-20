@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.3.0
 
 - The active project (the window used last) comes first on the card, marked with ✏️ (`activeMarker`).
 - Up to 2 link buttons on the card (`discordMultiPresence.buttons`).
