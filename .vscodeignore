@@ -1,0 +1,7 @@
+test/**
+*.vsix
+.vscode/**
+.dev-hot-reload
+.git/**
+.gitignore
+images/card.png

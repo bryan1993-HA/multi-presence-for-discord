@@ -1,0 +1,15 @@
+{
+  "description": "One Discord card listing every project open in VS Code, with its duration.",
+  "cmd.reconnect": "Multi Presence for Discord: Reconnect",
+  "cmd.privacy": "Multi Presence for Discord: Privacy of This Project",
+  "cfg.clientId": "Discord Application ID (card title). Default: \"Coding\", the extension's own app.",
+  "cfg.rotateSeconds": "Seconds between two pages of projects (2 projects per page). Minimum 4: Discord limits updates.",
+  "cfg.stripRemoteSuffix": "Remove the \"[SSH: ...]\" suffix from remote project names.",
+  "cfg.largeImage": "Large image: public HTTPS URL, or the name of an image of the Discord app (\"logo\" = extension icon). Empty = none.",
+  "cfg.smallImage": "Small image (same format). Not shown when it is the same as the large one. Empty = none.",
+  "cfg.hidden": "Projects never shown on the card. Case is ignored, \"*\" is allowed (e.g. \"client-*\").",
+  "cfg.privateProjects": "Projects shown as \"Private project\" (the duration stays visible). Same format as \"hidden\".",
+  "cfg.aliases": "Name shown instead of the real name, e.g. { \"client-crm\": \"Client A\" }. Wins over \"privateProjects\".",
+  "cfg.cardLanguage": "Language of the card text, read by your Discord friends. \"auto\" = VS Code's language.",
+  "cfg.cardLanguage.auto": "Same as VS Code"
+}

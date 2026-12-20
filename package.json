@@ -1,0 +1,134 @@
+{
+  "name": "multi-presence-for-discord",
+  "displayName": "Multi Presence for Discord",
+  "description": "%description%",
+  "version": "1.2.0",
+  "publisher": "stackrio",
+  "license": "MIT",
+  "icon": "images/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bryan1993-HA/multi-presence-for-discord"
+  },
+  "bugs": {
+    "url": "https://github.com/bryan1993-HA/multi-presence-for-discord/issues"
+  },
+  "keywords": [
+    "discord",
+    "rich presence",
+    "presence",
+    "status",
+    "multi-root",
+    "projects"
+  ],
+  "galleryBanner": {
+    "color": "#4F46E5",
+    "theme": "dark"
+  },
+  "private": true,
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "extensionKind": [
+    "ui"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "discordMultiPresence.reconnect",
+        "title": "%cmd.reconnect%"
+      },
+      {
+        "command": "discordMultiPresence.privacy",
+        "title": "%cmd.privacy%"
+      }
+    ],
+    "configuration": {
+      "title": "Multi Presence for Discord",
+      "properties": {
+        "discordMultiPresence.clientId": {
+          "type": "string",
+          "default": "1584256717703610441",
+          "scope": "application",
+          "description": "%cfg.clientId%"
+        },
+        "discordMultiPresence.rotateSeconds": {
+          "type": "number",
+          "default": 4,
+          "minimum": 4,
+          "scope": "application",
+          "description": "%cfg.rotateSeconds%"
+        },
+        "discordMultiPresence.stripRemoteSuffix": {
+          "type": "boolean",
+          "default": true,
+          "scope": "application",
+          "description": "%cfg.stripRemoteSuffix%"
+        },
+        "discordMultiPresence.largeImage": {
+          "type": "string",
+          "default": "logo",
+          "scope": "application",
+          "description": "%cfg.largeImage%"
+        },
+        "discordMultiPresence.smallImage": {
+          "type": "string",
+          "default": "logo",
+          "scope": "application",
+          "description": "%cfg.smallImage%"
+        },
+        "discordMultiPresence.hidden": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "scope": "application",
+          "description": "%cfg.hidden%"
+        },
+        "discordMultiPresence.privateProjects": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "scope": "application",
+          "description": "%cfg.privateProjects%"
+        },
+        "discordMultiPresence.aliases": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "default": {},
+          "scope": "application",
+          "description": "%cfg.aliases%"
+        },
+        "discordMultiPresence.cardLanguage": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "en",
+            "fr"
+          ],
+          "default": "auto",
+          "scope": "application",
+          "enumDescriptions": [
+            "%cfg.cardLanguage.auto%",
+            "English",
+            "Français"
+          ],
+          "description": "%cfg.cardLanguage%"
+        }
+      }
+    }
+  },
+  "l10n": "./l10n"
+}

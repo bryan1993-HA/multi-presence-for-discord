@@ -1,0 +1,16 @@
+{
+  "No project open in this window.": "Aucun projet ouvert dans cette fenêtre.",
+  "Show its name": "Afficher son nom",
+  "Show another name…": "Afficher un autre nom…",
+  "Show \"{0}\"": "Afficher « {0} »",
+  "Do not show it": "Ne pas afficher",
+  "On the Discord card, \"{0}\" should…": "Sur la carte Discord, « {0} » doit…",
+  "Name shown instead of \"{0}\"": "Nom affiché à la place de « {0} »",
+  "A \"*\" pattern in the settings still applies to \"{0}\".": "Un motif avec « * » dans les réglages s'applique encore à « {0} ».",
+  "Multi Presence for Discord: {0}": "Multi Presence for Discord : {0}",
+  "connection closed by Discord": "connexion fermée par Discord",
+  "Multi Presence for Discord: invalid new version, previous one kept ({0})": "Multi Presence for Discord : nouvelle version invalide, ancienne conservée ({0})",
+  "Turn it off": "Désactiver",
+  "Don't show again": "Ne plus afficher",
+  "Another Discord extension is active: {0}. Discord shows only one activity, so it will replace this card.": "Une autre extension Discord est active : {0}. Discord n’affiche qu’une activité, elle remplacera donc cette carte."
+}

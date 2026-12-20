@@ -1,0 +1,15 @@
+{
+  "description": "Une seule carte Discord qui liste tous les projets ouverts dans VS Code, avec leur durée.",
+  "cmd.reconnect": "Multi Presence for Discord : reconnecter",
+  "cmd.privacy": "Multi Presence for Discord : confidentialité de ce projet",
+  "cfg.clientId": "Application ID Discord (titre de la carte). Par défaut : « Coding », l'application de l'extension.",
+  "cfg.rotateSeconds": "Secondes entre deux pages de projets (2 projets par page). Minimum 4 : Discord limite les mises à jour.",
+  "cfg.stripRemoteSuffix": "Retire le suffixe « [SSH: ...] » du nom des projets distants.",
+  "cfg.largeImage": "Grande image : URL HTTPS publique, ou nom d'une image de l'application Discord (« logo » = icône de l'extension). Vide = aucune.",
+  "cfg.smallImage": "Petite image (même format). Pas affichée si elle est identique à la grande. Vide = aucune.",
+  "cfg.hidden": "Projets jamais affichés sur la carte. Majuscules ignorées, « * » accepté (ex. « client-* »).",
+  "cfg.privateProjects": "Projets affichés « Projet privé » (la durée reste visible). Même format que « hidden ».",
+  "cfg.aliases": "Nom affiché à la place du vrai nom, ex. { \"client-crm\": \"Client A\" }. Passe avant « privateProjects ».",
+  "cfg.cardLanguage": "Langue du texte de la carte, lue par tes amis Discord. « auto » = langue de VS Code.",
+  "cfg.cardLanguage.auto": "Comme VS Code"
+}
