@@ -11,5 +11,6 @@
   "cfg.privateProjects": "Projects shown as \"Private project\" (the duration stays visible). Same format as \"hidden\".",
   "cfg.aliases": "Name shown instead of the real name, e.g. { \"client-crm\": \"Client A\" }. Wins over \"privateProjects\".",
   "cfg.cardLanguage": "Language of the card text, read by your Discord friends. \"auto\" = VS Code's language.",
-  "cfg.cardLanguage.auto": "Same as VS Code"
+  "cfg.cardLanguage.auto": "Same as VS Code",
+  "cfg.buttons": "Up to 2 link buttons on the card, e.g. `[{ \"label\": \"My site\", \"url\": \"https://example.com\" }]`. Label: 32 characters max; URL: `http` or `https`. Your Discord friends can click them (Discord does not let you click your own)."
 }

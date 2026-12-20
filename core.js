@@ -276,6 +276,27 @@ function projects(all) {
   return out.sort((a, b) => (a.openedAt - b.openedAt) || a.real.localeCompare(b.real));
 }
 
+// Up to 2 link buttons (Discord limits: label <= 32 characters, URL <= 512, http or https only).
+// Invalid entries are skipped rather than sent: Discord rejects the whole activity otherwise.
+function cardButtons() {
+  const list = cfg().get('buttons', []);
+  if (!Array.isArray(list)) return [];
+  const out = [];
+  for (const b of list) {
+    if (out.length === 2) break;
+    if (!b || typeof b !== 'object' || typeof b.label !== 'string' || typeof b.url !== 'string') continue;
+    const label = b.label.trim();
+    const url = b.url.trim();
+    if (!label || [...label].length > 32 || url.length > 512) continue;
+    try {
+      const u = new URL(url);
+      if (u.protocol !== 'https:' && u.protocol !== 'http:') continue;
+    } catch { continue; }
+    out.push({ label, url });
+  }
+  return out;
+}
+
 function buildActivity(all, pageIndex) {
   const now = Date.now();
   const txt = cardText();
@@ -308,6 +329,8 @@ function buildActivity(all, pageIndex) {
     },
   };
   if (state) activity.state = clip(state);
+  const buttons = cardButtons();
+  if (buttons.length) activity.buttons = buttons;
   return activity;
 }
 

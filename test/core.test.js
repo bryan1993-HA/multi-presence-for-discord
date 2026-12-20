@@ -100,6 +100,27 @@ test('conflicts: known extensions by their setting, others by name when active',
   assert.strictEqual(core.findConflicts(all, (k) => settings[k])[0].setting, 'vscord.enable');
 });
 
+test('buttons: none by default, max 2, invalid ones skipped', () => {
+  assert.strictEqual(core.buildActivity([entry('A', 5)], 0).buttons, undefined);
+  fake.settings.buttons = [
+    { label: '  Site ', url: ' https://example.org ' },
+    { label: 'x'.repeat(33), url: 'https://example.org/long-label' },
+    { label: 'Script', url: 'javascript:alert(1)' },
+    { label: 'Broken', url: 'not a url' },
+    { label: 'No url' },
+    'text',
+    { label: 'GitHub', url: 'https://github.com/example' },
+    { label: 'Third', url: 'https://example.org/3' },
+  ];
+  assert.deepStrictEqual(core.buildActivity([entry('A', 5)], 0).buttons, [
+    { label: 'Site', url: 'https://example.org' },
+    { label: 'GitHub', url: 'https://github.com/example' },
+  ]);
+  fake.settings.buttons = 'oops';
+  assert.strictEqual(core.buildActivity([entry('A', 5)], 0).buttons, undefined);
+  delete fake.settings.buttons;
+});
+
 test('reload: same project resumes its duration, another project does not', () => {
   fake.wsName = 'web-app';
   const w1 = { id: 'w1', openedAt: Date.now() - 80 * 60000, lastFocus: Date.now(), beat: 0 };

@@ -33,7 +33,9 @@
     "Other"
   ],
   "capabilities": {
-    "untrustedWorkspaces": { "supported": true },
+    "untrustedWorkspaces": {
+      "supported": true
+    },
     "virtualWorkspaces": true
   },
   "extensionKind": [
@@ -133,6 +135,31 @@
             "Français"
           ],
           "description": "%cfg.cardLanguage%"
+        },
+        "discordMultiPresence.buttons": {
+          "type": "array",
+          "maxItems": 2,
+          "default": [],
+          "scope": "application",
+          "items": {
+            "type": "object",
+            "required": [
+              "label",
+              "url"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "label": {
+                "type": "string",
+                "maxLength": 32
+              },
+              "url": {
+                "type": "string",
+                "pattern": "^https?://"
+              }
+            }
+          },
+          "markdownDescription": "%cfg.buttons%"
         }
       }
     }

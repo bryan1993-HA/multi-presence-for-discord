@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Up to 2 link buttons on the card (`discordMultiPresence.buttons`).
+
 ## 1.2.0
 
 First public version.
