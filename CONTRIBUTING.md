@@ -52,4 +52,12 @@ running on the same computer.
 - `npm test` must pass; the CI runs it on Windows, Linux and macOS.
 - Pull requests are squash-merged: the title becomes the commit message.
 
+## Releasing (maintainer)
+
+1. Bump `version` in `package.json` and add a `## X.Y.Z` section at the top of `CHANGELOG.md`.
+2. Merge to `main`, then tag: `git tag vX.Y.Z && git push origin vX.Y.Z`.
+3. The [Release workflow](.github/workflows/release.yml) checks the tag, runs the tests and builds the `.vsix`.
+   After an approval on the `release` environment, it publishes to Open VSX and the VS Code Marketplace with
+   trusted publishing (no stored token) and creates the GitHub release.
+
 By contributing, you agree that your work is released under the [MIT License](LICENSE).

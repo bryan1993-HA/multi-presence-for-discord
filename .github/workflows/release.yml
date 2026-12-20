@@ -1,0 +1,103 @@
+name: Release
+
+# Push a tag "vX.Y.Z" (same version as package.json, with a "## X.Y.Z" section in CHANGELOG.md).
+# Publishing waits for an approval on the "release" environment, then uses trusted publishing (OIDC):
+# no token is stored in this repository.
+# Repository variables turn each registry on or off: PUBLISH_OPENVSX, PUBLISH_MARKETPLACE ("true" to publish).
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Check, test and package
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.check.outputs.version }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Check tag, version and changelog
+        id: check
+        run: |
+          version="$(node -p "require('./package.json').version")"
+          if [ "${GITHUB_REF_NAME}" != "v${version}" ]; then
+            echo "::error::Tag ${GITHUB_REF_NAME} does not match package.json version ${version}"; exit 1
+          fi
+          awk -v v="## ${version}" '$0==v{f=1;next} /^## /{f=0} f' CHANGELOG.md > release-notes.md
+          if [ ! -s release-notes.md ]; then
+            echo "::error::CHANGELOG.md has no '## ${version}' section"; exit 1
+          fi
+          echo "version=${version}" >> "$GITHUB_OUTPUT"
+      - run: npm test
+      - run: npx --yes @vscode/vsce@4.1.1 package -o "multi-presence-for-discord-${{ steps.check.outputs.version }}.vsix"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release
+          path: |
+            *.vsix
+            release-notes.md
+
+  openvsx:
+    name: Publish to Open VSX
+    needs: build
+    if: vars.PUBLISH_OPENVSX == 'true'
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          name: release
+      - run: npx --yes ovsx@1.5.0 publish -i "multi-presence-for-discord-${{ needs.build.outputs.version }}.vsix" --trusted-publishing --skip-duplicate
+
+  marketplace:
+    name: Publish to the VS Code Marketplace
+    needs: build
+    if: vars.PUBLISH_MARKETPLACE == 'true'
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          name: release
+      - run: npx --yes @vscode/vsce@4.1.1 publish --oidc -i "multi-presence-for-discord-${{ needs.build.outputs.version }}.vsix"
+
+  github-release:
+    name: GitHub release
+    needs: [build, openvsx, marketplace]
+    # Runs when the build passed and no publish job failed (a publish job turned off is "skipped").
+    if: ${{ !cancelled() && needs.build.result == 'success' && !contains(needs.*.result, 'failure') }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: release
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" "multi-presence-for-discord-${{ needs.build.outputs.version }}.vsix" \
+            --repo "${GITHUB_REPOSITORY}" --title "${{ needs.build.outputs.version }}" --notes-file release-notes.md --verify-tag
