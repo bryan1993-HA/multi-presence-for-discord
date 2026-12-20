@@ -4,4 +4,4 @@ test/**
 .dev-hot-reload
 .git/**
 .gitignore
-images/card.png
+images/card*.png

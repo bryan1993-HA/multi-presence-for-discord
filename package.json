@@ -32,6 +32,10 @@
   "categories": [
     "Other"
   ],
+  "capabilities": {
+    "untrustedWorkspaces": { "supported": true },
+    "virtualWorkspaces": true
+  },
   "extensionKind": [
     "ui"
   ],

@@ -9,6 +9,9 @@ been open. Other Discord extensions show only the window you are looking at; thi
 
 - **One card for all windows.** Every VS Code window counts, local or remote (SSH, WSL, containers).
 - **2 projects per page, rotating.** With more than 2 projects, pages turn every few seconds and show `+3 projects`.
+  Hover the image to see the full list:
+
+  ![The full list on hover](images/card-hover.png)
 - **Durations that survive a reload.** Reload a window or reopen a project within 2 minutes and its time keeps
   counting.
 - **Privacy built in.** Hide a project, show it as `Private project`, or give it another name (`Client A`).
