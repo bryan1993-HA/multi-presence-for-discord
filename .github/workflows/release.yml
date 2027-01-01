@@ -61,7 +61,7 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 22
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: release
       - run: npx --yes ovsx@1.5.0 publish -i "multi-presence-for-discord-${{ needs.build.outputs.version }}.vsix" --trusted-publishing --skip-duplicate
@@ -79,7 +79,7 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 22
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: release
       - run: npx --yes @vscode/vsce@4.1.1 publish --oidc -i "multi-presence-for-discord-${{ needs.build.outputs.version }}.vsix"
@@ -93,7 +93,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: release
       - env:
